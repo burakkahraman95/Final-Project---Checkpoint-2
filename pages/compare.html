@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compare Coffees — Coffee World Explorer</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-brand" href="../index.html">☕ Coffee World Explorer</a>
+    <div class="nav-links">
+      <a href="../index.html">Explorer</a>
+      <a href="compare.html" class="active">Compare</a>
+      <a href="map.html">World Map</a>
+    </div>
+  </nav>
+
+  <header>
+    <h1>Compare Coffees</h1>
+    <p>Select any two coffees to compare their cupping scores, flavor profiles, and origin details side by side.</p>
+  </header>
+
+  <main>
+
+    <div class="compare-section">
+      <h2>Select Two Coffees</h2>
+
+      <div class="compare-selectors">
+        <div class="compare-select-box">
+          <label for="coffee-a">Coffee A</label>
+          <select id="coffee-a"></select>
+        </div>
+        <div class="vs">VS</div>
+        <div class="compare-select-box">
+          <label for="coffee-b">Coffee B</label>
+          <select id="coffee-b"></select>
+        </div>
+      </div>
+
+      <!-- Side-by-side cards -->
+      <div class="compare-cards" id="compare-cards"></div>
+
+      <!-- Radar chart comparison -->
+      <div class="leaderboard-box" style="margin-bottom:0;">
+        <h2>Flavor Profile Comparison (Chart.js Radar)</h2>
+        <div class="compare-radar-wrap">
+          <canvas id="compare-radar"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bar chart: attribute breakdown -->
+    <div class="leaderboard-box">
+      <h2>Attribute Breakdown</h2>
+      <div class="chart-container">
+        <canvas id="compare-bar"></canvas>
+      </div>
+    </div>
+
+    <!-- Country info from REST Countries API -->
+    <div class="leaderboard-box" id="country-compare-box">
+      <h2>Country Info (REST Countries API)</h2>
+      <div id="country-compare-content" style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;">
+        <div id="country-a-info" class="modal-country-info">Select Coffee A…</div>
+        <div id="country-b-info" class="modal-country-info">Select Coffee B…</div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>
+      Data: CQI via Kaggle &mdash;
+      <a href="https://www.kaggle.com/datasets/volpatto/coffee-quality-database-from-cqi" target="_blank" rel="noreferrer">
+        kaggle.com/datasets/volpatto/coffee-quality-database-from-cqi
+      </a>
+      &nbsp;|&nbsp; Country data: <a href="https://restcountries.com" target="_blank" rel="noreferrer">REST Countries API</a>
+      &nbsp;|&nbsp; Charts: <a href="https://www.chartjs.org" target="_blank" rel="noreferrer">Chart.js</a>
+    </p>
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/compare.js"></script>
+
+</body>
+</html>

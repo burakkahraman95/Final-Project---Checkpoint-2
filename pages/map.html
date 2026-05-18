@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>World Map — Coffee World Explorer</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <!-- Leaflet.js -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-brand" href="../index.html">☕ Coffee World Explorer</a>
+    <div class="nav-links">
+      <a href="../index.html">Explorer</a>
+      <a href="compare.html">Compare</a>
+      <a href="map.html" class="active">World Map</a>
+    </div>
+  </nav>
+
+  <header>
+    <h1>Coffee Origins Map</h1>
+    <p>Explore where specialty coffees come from. Each pin represents a coffee-producing country in our dataset. Click a pin to see coffees from that country.</p>
+  </header>
+
+  <main>
+
+    <div class="map-section">
+      <h2>Interactive Map (Leaflet.js)</h2>
+      <div id="api-status" class="api-status loading">⏳ Loading country data from REST Countries API…</div>
+      <div id="map"></div>
+    </div>
+
+    <!-- Country breakdown from REST Countries API -->
+    <div class="map-info-box">
+      <h3>Coffee-Producing Countries in Dataset</h3>
+      <div id="country-grid" class="country-grid">
+        <div style="color:var(--warm-gray);font-size:0.85rem;">Loading…</div>
+      </div>
+    </div>
+
+    <!-- Score by country bar chart -->
+    <div class="leaderboard-box">
+      <h2>Average Score by Country (Chart.js)</h2>
+      <div class="chart-container">
+        <canvas id="country-chart"></canvas>
+      </div>
+    </div>
+
+    <!-- Country detail panel -->
+    <div class="leaderboard-box" id="country-detail-box" style="display:none;">
+      <h2 id="country-detail-title">Country Details</h2>
+      <div id="country-detail-content"></div>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>
+      Data: CQI via Kaggle &mdash;
+      <a href="https://www.kaggle.com/datasets/volpatto/coffee-quality-database-from-cqi" target="_blank" rel="noreferrer">
+        kaggle.com/datasets/volpatto/coffee-quality-database-from-cqi
+      </a>
+      &nbsp;|&nbsp; Country data: <a href="https://restcountries.com" target="_blank" rel="noreferrer">REST Countries API</a>
+      &nbsp;|&nbsp; Map: <a href="https://leafletjs.com" target="_blank" rel="noreferrer">Leaflet.js</a>
+      &nbsp;|&nbsp; Charts: <a href="https://www.chartjs.org" target="_blank" rel="noreferrer">Chart.js</a>
+    </p>
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/map.js"></script>
+
+</body>
+</html>
